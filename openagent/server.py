@@ -195,6 +195,8 @@ def main(transport: str = "stdio", port: int = 8008) -> None:
     _require_mcp()
     mcp = _build_server()
     if transport == "sse":
-        mcp.run(transport="sse", port=port)
+        import os
+        host = os.environ.get("OPENAGENT_HOST", "127.0.0.1")
+        mcp.run(transport="sse", host=host, port=port)
     else:
         mcp.run()

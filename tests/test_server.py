@@ -185,15 +185,19 @@ def test_main_stdio_calls_mcp_run_no_args():
 
 
 def test_main_sse_calls_mcp_run_with_transport():
-    """main(transport="sse", port=8008) -> mcp.run(transport="sse", port=8008)."""
+    """main(transport="sse", port=8008) -> mcp.run(transport="sse", host=..., port=8008)."""
     mock_mcp_module = MagicMock()
     mock_server = MagicMock()
     mock_mcp_module.FastMCP.return_value = mock_server
-    
+
     with patch.dict(sys.modules, {"fastmcp": mock_mcp_module}):
         from openagent.server import main
         main(transport="sse", port=8008)
-        mock_server.run.assert_called_once_with(transport="sse", port=8008)
+        mock_server.run.assert_called_once()
+        _, kwargs = mock_server.run.call_args
+        assert kwargs["transport"] == "sse"
+        assert kwargs["port"] == 8008
+        assert "host" in kwargs  # default/override covered in test_server_host.py
 
 
 def test_main_unknown_transport_defaults_stdio():

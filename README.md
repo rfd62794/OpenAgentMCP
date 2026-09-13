@@ -26,6 +26,9 @@ openagent serve
 openagent serve --transport sse --port 8008
 ```
 
+The SSE server binds `127.0.0.1` by default. Set `OPENAGENT_HOST=0.0.0.0`
+(or a specific LAN/Tailscale IP) only if remote clients need access.
+
 ## How it works
 
 1. **Scanner** reads the file tree and supporting docs (pure stdlib, no side effects)

@@ -12,10 +12,10 @@ open_questions:
 
 recent_decisions:
 - Two transport modes locked: stdio for Claude Desktop, SSE for NSSM
-- Port 8008 locked as SSE default
+- Port 8008 locked as SSE default; SSE binds 127.0.0.1 by default (override via OPENAGENT_HOST)
 - PyPI v0.3.0 published: https://pypi.org/project/openagent-directive/0.3.0/
 - GitContextReader added as separate module (not in Scanner)
-- shell=True locked for test execution (ADR-006)
+- Test execution uses shell=False with shlex-split argv (ADR-006 amended; was shell=True); run_tests rejects non-existent repo_path
 - TestCommandResolver resolution order: AGENT_CONTRACT.md → detection → None
 - Log: docs/state/openagent_test.log, PID: docs/state/openagent_test.pid
 
